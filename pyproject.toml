@@ -1,0 +1,29 @@
+[project]
+name = "onoff-site"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "MaxZ",email = "maxzonoff@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "django (>=6.0.5,<7.0.0)",
+    "pillow (>=12.2.0,<13.0.0)",
+    "python-dotenv (>=1.2.2,<2.0.0)",
+    "django-crispy-forms (>=2.6,<3.0)",
+    "crispy-bootstrap5 (>=2026.3,<2027.0)",
+    "django-filter (>=25.2,<26.0)",
+    "django-extensions (>=4.1,<5.0)",
+    "psycopg2-binary (>=2.9.12,<3.0.0)",
+    "gunicorn (>=26.0.0,<27.0.0)",
+    "whitenoise (>=6.12.0,<7.0.0)",
+    "django-recaptcha (>=4.1.0,<5.0.0)",
+    "django-robots (>=6.1,<7.0)",
+    "django-ckeditor-5 (>=0.2.20,<0.3.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

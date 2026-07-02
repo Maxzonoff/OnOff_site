@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ article.title }}{% endblock %}
+{% block meta_description %}{{ article.excerpt }}{% endblock %}
+
+{% block content %}
+<section class="page-header bg-gradient">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'core:home' %}">Главная</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'blog:article_list' %}">Блог</a></li>
+                {% if article.category %}
+                <li class="breadcrumb-item"><a href="{% url 'blog:article_by_category' article.category.slug %}">{{ article.category.name }}</a></li>
+                {% endif %}
+                <li class="breadcrumb-item active">{{ article.title|truncatechars:30 }}</li>
+            </ol>
+        </nav>
+        <h1>{{ article.title }}</h1>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                {% if article.image %}
+                <img src="{{ article.image.url }}" alt="{{ article.title }}" class="img-fluid rounded-3 mb-4">
+                {% endif %}
+
+                <div class="d-flex align-items-center mb-4 text-muted">
+                    {% if article.author %}
+                    <span class="me-3"><i class="far fa-user me-1"></i>{{ article.author.get_full_name|default:article.author.username }}</span>
+                    {% endif %}
+                    <span class="me-3"><i class="far fa-calendar me-1"></i>{{ article.published_at|default:article.created_at|date:"d.m.Y" }}</span>
+                    <span><i class="far fa-eye me-1"></i>{{ article.views_count }}</span>
+                </div>
+
+                <div class="article-content">
+                    {{ article.content|safe }}
+                </div>
+
+                {% if article.tags %}
+                <div class="mt-4">
+                    <h5>Теги:</h5>
+                    {% for tag in article.tags.split ',' %}
+                    <span class="badge bg-light text-dark border me-1">{{ tag.strip }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="col-lg-4">
+                {% if related_articles %}
+                <div class="card shadow mb-4">
+                    <div class="card-body">
+                        <h5>Похожие статьи</h5>
+                        {% for a in related_articles %}
+                        <div class="d-flex align-items-start mb-3">
+                            {% if a.image %}
+                            <img src="{{ a.image.url }}" alt="" class="rounded" width="80" height="60" style="object-fit: cover;">
+                            {% endif %}
+                            <div class="ms-3">
+                                <a href="{{ a.get_absolute_url }}" class="text-decoration-none">{{ a.title }}</a>
+                                <div class="small text-muted">{{ a.published_at|default:a.created_at|date:"d.m.Y" }}</div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

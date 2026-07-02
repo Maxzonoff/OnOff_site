@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ handler.get_full_name }}{% endblock %}
+
+{% block content %}
+<section class="page-header bg-gradient">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'core:home' %}">Главная</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'handlers:category_list' %}">Хэндлеры</a></li>
+                <li class="breadcrumb-item"><a href="{{ handler.category.get_absolute_url }}">{{ handler.category.name }}</a></li>
+                <li class="breadcrumb-item active">{{ handler.get_full_name }}</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <div class="card shadow">
+                    <div class="card-body text-center">
+                        {% if handler.photo %}
+                        <img src="{{ handler.photo.url }}" alt="{{ handler.get_full_name }}" class="rounded-circle mb-3" width="150" height="150" style="object-fit: cover;">
+                        {% else %}
+                        <div class="rounded-circle bg-secondary d-inline-flex align-items-center justify-content-center mb-3" style="width: 150px; height: 150px;">
+                            <span class="text-white h1 mb-0">{{ handler.get_initials }}</span>
+                        </div>
+                        {% endif %}
+                        <h3>{{ handler.get_full_name }}</h3>
+                        <p class="text-muted">{{ handler.category.name }}</p>
+                        {% if handler.is_verified %}
+                        <span class="badge bg-success mb-3"><i class="fas fa-check me-1"></i>Проверенный специалист</span>
+                        {% endif %}
+                        <div class="d-flex justify-content-center mb-3">
+                            <div class="text-center mx-3">
+                                <div class="h4 mb-0 text-accent">{{ handler.rating }}</div>
+                                <small class="text-muted">Рейтинг</small>
+                            </div>
+                            <div class="text-center mx-3">
+                                <div class="h4 mb-0 text-accent">{{ handler.completed_orders }}</div>
+                                <small class="text-muted">Заказов</small>
+                            </div>
+                            <div class="text-center mx-3">
+                                <div class="h4 mb-0 text-accent">{{ handler.reviews_count }}</div>
+                                <small class="text-muted">Отзывов</small>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="text-start">
+                            <p><i class="fas fa-money-bill-wave text-accent me-2"></i><strong>{{ handler.hourly_rate }} ₽/час</strong></p>
+                            <p><i class="fas fa-briefcase text-accent me-2"></i>Опыт: {{ handler.get_experience_display }}</p>
+                            <p><i class="fas fa-phone text-accent me-2"></i>{{ handler.phone }}</p>
+                        </div>
+                        <a href="{% url 'core:contacts' %}" class="btn btn-accent w-100 btn-lg mt-3">
+                            <i class="fas fa-phone-alt me-2"></i>Заказать
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="card shadow mb-4">
+                    <div class="card-body">
+                        <h4>О специалисте</h4>
+                        <p>{{ handler.bio }}</p>
+                        <h5 class="mt-4">Навыки</h5>
+                        <div class="d-flex flex-wrap gap-2">
+                            {% for skill in handler.skills.split ',' %}
+                            <span class="badge bg-light text-dark border">{{ skill.strip }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                {% if reviews %}
+                <div class="card shadow">
+                    <div class="card-body">
+                        <h4>Отзывы клиентов</h4>
+                        {% for review in reviews %}
+                        <div class="review-item mb-4 pb-4 border-bottom">
+                            <div class="d-flex justify-content-between mb-2">
+                                <strong>{{ review.author_name }}</strong>
+                                <span class="text-warning">
+                                    {% for i in "x"|rjust:review.rating %}
+                                    <i class="fas fa-star"></i>
+                                    {% endfor %}
+                                </span>
+                            </div>
+                            <p class="mb-0">{{ review.text }}</p>
+                            <small class="text-muted">{{ review.created_at|date:"d.m.Y" }}</small>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

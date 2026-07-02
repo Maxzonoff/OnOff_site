@@ -1,0 +1,381 @@
+<!--
+Главная страница onoff.
+
+Содержит Hero-секцию, преимущества, категории услуг,
+хэндлеров, отзывы и призывы к действию.
+-->
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="container">
+        <div class="row align-items-center min-vh-100">
+            <div class="col-lg-7">
+                <div class="hero-content">
+                    <span class="hero-badge">
+                        <i class="fas fa-shield-alt me-2"></i>Гарантия качества на все работы
+                    </span>
+                    <h1 class="hero-title">
+                        Профессиональные<br>
+                        <span class="text-accent">строительные услуги</span><br>
+                        в Москве и области
+                    </h1>
+                    <p class="hero-subtitle">
+                        Сантехника, электрика, отделка и многое другое.
+                        Надежные мастера и честные цены.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="tel:{{ site_settings.phone }}" class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-phone-alt me-2"></i>Позвонить
+                        </a>
+                    </div>
+                    <div class="hero-stats mt-5">
+                        <div class="row">
+                            <div class="col-4">
+                                <div class="stat-item">
+                                    <span class="stat-number">{{ site_settings.completed_projects|default:"2500" }}+</span>
+                                    <span class="stat-label">Проектов</span>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="stat-item">
+                                    <span class="stat-number">{{ site_settings.happy_clients|default:"1800" }}+</span>
+                                    <span class="stat-label">Клиентов</span>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="stat-item">
+                                    <span class="stat-number">{{ site_settings.years_experience|default:"9" }}</span>
+                                    <span class="stat-label">Лет опыта</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5 d-none d-lg-block">
+                <div class="hero-icon-display">
+                    <i class="fas fa-hard-hat"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Преимущества -->
+<section class="advantages section-padding">
+    <div class="container">
+        {% if user.is_staff %}
+        <div class="section-admin-bar mb-4">
+            <a href="{% url 'admin:core_advantage_add' %}" class="admin-btn admin-btn-add">
+                <i class="fas fa-plus me-2"></i>Добавить преимущество
+            </a>
+        </div>
+        {% endif %}
+        <div class="row">
+            {% for advantage in advantages %}
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="advantage-card card-hover">
+                    {% if user.is_staff %}
+                    <div class="admin-actions">
+                        <a href="{% url 'admin:core_advantage_change' advantage.id %}" class="admin-btn admin-btn-edit"
+                           title="Редактировать">
+                            <i class="fas fa-pen"></i>
+                        </a>
+                        <a href="{% url 'admin:core_advantage_delete' advantage.id %}"
+                           class="admin-btn admin-btn-delete" title="Удалить">
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </div>
+                    {% endif %}
+                    <div class="advantage-icon">
+                        <i class="fas fa-{{ advantage.icon }}"></i>
+                    </div>
+                    <h3>{{ advantage.title }}</h3>
+                    <p>{{ advantage.description }}</p>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="advantage-card">
+                    <div class="advantage-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Гарантия на все работы</h3>
+                    <p>Исправляем недочеты бесплатно.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="advantage-card">
+                    <div class="advantage-icon"><i class="fas fa-clock"></i></div>
+                    <h3>Срочные выезды.</h3>
+                    <p>Работаем без выходных.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="advantage-card">
+                    <div class="advantage-icon"><i class="fas fa-wallet"></i></div>
+                    <h3>Честная цена</h3>
+                    <p>Никаких скрытых платежей.</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Услуги -->
+<section class="services section-padding bg-light">
+    <div class="container">
+        <div class="section-header text-center">
+            <span class="section-badge">Наши услуги</span>
+            <h2 class="section-title">Внутренние работы любой сложности</h2>
+            <p class="section-subtitle">От простого ремонта до сложных инженерных систем</p>
+            {% if user.is_staff %}
+            <div class="section-admin-bar mt-3">
+                <a href="{% url 'admin:services_servicecategory_add' %}" class="admin-btn admin-btn-add">
+                    <i class="fas fa-plus me-2"></i>Добавить категорию
+                </a>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="row">
+            {% for category in service_categories %}
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="service-card">
+                    <div class="service-image">
+                        {% if category.image %}
+                        <img src="{{ category.image.url }}" alt="{{ category.name }}" class="img-fluid">
+                        {% else %}
+                        <i class="fas fa-tools service-img-icon"></i>
+                        {% endif %}
+                        <div class="service-overlay">
+                            <span class="service-count">{{ category.services.count }} услуг</span>
+                        </div>
+                        {% if user.is_staff %}
+                        <div class="admin-actions">
+                            <a href="{% url 'admin:services_servicecategory_change' category.id %}"
+                               class="admin-btn admin-btn-edit" title="Редактировать">
+                                <i class="fas fa-pen"></i>
+                            </a>
+                            <a href="{% url 'admin:services_servicecategory_delete' category.id %}"
+                               class="admin-btn admin-btn-delete" title="Удалить">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fas fa-{{ category.icon }}"></i>
+                        </div>
+                        <h3>{{ category.name }}</h3>
+                        <p>{{ category.description|truncatewords:15 }}</p>
+                        <a href="{{ category.get_absolute_url }}" class="btn btn-outline-primary">
+                            Подробнее <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p class="text-muted">Услуги скоро появятся</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="{% url 'services:category_list' %}" class="btn btn-primary btn-lg">
+                Все услуги <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Хэндлеры -->
+<section class="handlers section-padding">
+    <div class="container">
+        <div class="section-header text-center">
+            <span class="section-badge">Хэндлеры</span>
+            <h2 class="section-title">Нужна помощь прямо сейчас?</h2>
+            <p class="section-subtitle">Грузчики, помощники, муж на час — быстро и недорого</p>
+            {% if user.is_staff %}
+            <div class="section-admin-bar mt-3">
+                <a href="{% url 'admin:handlers_handlercategory_add' %}" class="admin-btn admin-btn-add">
+                    <i class="fas fa-plus me-2"></i>Добавить категорию
+                </a>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="row">
+            {% for category in handler_categories %}
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="handler-card card-hover">
+                    {% if user.is_staff %}
+                    <div class="admin-actions">
+                        <a href="{% url 'admin:handlers_handlercategory_change' category.id %}"
+                           class="admin-btn admin-btn-edit" title="Редактировать">
+                            <i class="fas fa-pen"></i>
+                        </a>
+                        <a href="{% url 'admin:handlers_handlercategory_delete' category.id %}"
+                           class="admin-btn admin-btn-delete" title="Удалить">
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </div>
+                    {% endif %}
+                    <div class="handler-icon">
+                        <i class="fas fa-{{ category.icon }}"></i>
+                    </div>
+                    <h4>{{ category.name }}</h4>
+                    <p class="handler-rate">от {{ category.hourly_rate_from }} ₽/час</p>
+                    <p class="handler-min">мин. заказ: {{ category.min_order_hours }} часа</p>
+                    <a href="{{ category.get_absolute_url }}" class="btn btn-sm btn-outline-dark">
+                        Выбрать специалиста
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="handler-card">
+                    <div class="handler-icon"><i class="fas fa-user-cog"></i></div>
+                    <h4>Муж на час</h4>
+                    <p class="handler-rate">от 700 ₽/час</p>
+                    <p class="handler-min">мин. заказ: 4 часа</p>
+                    <a href="#" class="btn btn-sm btn-outline-dark">Выбрать специалиста</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Отзывы -->
+<section class="reviews section-padding bg-light">
+    <div class="container">
+        <div class="section-header text-center">
+            <span class="section-badge">Отзывы</span>
+            <h2 class="section-title">Что говорят наши клиенты</h2>
+            {% if user.is_staff %}
+            <div class="section-admin-bar mt-3">
+                <a href="{% url 'admin:core_review_add' %}" class="admin-btn admin-btn-add">
+                    <i class="fas fa-plus me-2"></i>Добавить отзыв
+                </a>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="row">
+            {% for review in reviews %}
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="review-card card-hover">
+                    {% if user.is_staff %}
+                    <div class="admin-actions">
+                        <a href="{% url 'admin:core_review_change' review.id %}" class="admin-btn admin-btn-edit"
+                           title="Редактировать">
+                            <i class="fas fa-pen"></i>
+                        </a>
+                        <a href="{% url 'admin:core_review_delete' review.id %}" class="admin-btn admin-btn-delete"
+                           title="Удалить">
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </div>
+                    {% endif %}
+                    <div class="review-rating">
+                        {% for i in "x"|rjust:review.rating %}
+                        <i class="fas fa-star"></i>
+                        {% endfor %}
+                    </div>
+                    <p class="review-text">"{{ review.text|truncatewords:25 }}"</p>
+                    <div class="review-author">
+                        {% if review.photo %}
+                        <img src="{{ review.photo.url }}" alt="{{ review.name }}" class="review-avatar">
+                        {% else %}
+                        <div class="review-avatar-placeholder">{{ review.name|first }}</div>
+                        {% endif %}
+                        <div>
+                            <h5>{{ review.name }}</h5>
+                            <span>{{ review.service_type }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p class="text-muted">Отзывы скоро появятся</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="{% url 'core:reviews' %}" class="btn btn-outline-primary">Все отзывы</a>
+        </div>
+    </div>
+</section>
+
+<!-- Партнеры -->
+{% if partners %}
+<section class="partners section-padding">
+    <div class="container">
+        <div class="section-header text-center">
+            <span class="section-badge">Партнеры</span>
+            <h2 class="section-title">Работаем с лучшими поставщиками</h2>
+            {% if user.is_staff %}
+            <div class="section-admin-bar mt-3">
+                <a href="{% url 'admin:core_partner_add' %}" class="admin-btn admin-btn-add">
+                    <i class="fas fa-plus me-2"></i>Добавить партнера
+                </a>
+            </div>
+            {% endif %}
+        </div>
+        <div class="row justify-content-center align-items-center">
+            {% for partner in partners %}
+            <div class="col-lg-2 col-md-3 col-4 mb-4">
+                <div class="partner-logo card-hover">
+                    {% if user.is_staff %}
+                    <div class="admin-actions">
+                        <a href="{% url 'admin:core_partner_change' partner.id %}" class="admin-btn admin-btn-edit"
+                           title="Редактировать">
+                            <i class="fas fa-pen"></i>
+                        </a>
+                        <a href="{% url 'admin:core_partner_delete' partner.id %}" class="admin-btn admin-btn-delete"
+                           title="Удалить">
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </div>
+                    {% endif %}
+                    {% if partner.website %}
+                    <a href="{{ partner.website }}" target="_blank">
+                        <i class="fas fa-handshake" style="font-size: 3rem; color: var(--accent);"></i>
+                        <p class="mt-2 mb-0 small text-muted">{{ partner.name }}</p>
+                    </a>
+                    {% else %}
+                    <i class="fas fa-handshake" style="font-size: 3rem; color: var(--accent);"></i>
+                    <p class="mt-2 mb-0 small text-muted">{{ partner.name }}</p>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- CTA Футер -->
+<section class="cta-footer section-padding bg-primary text-white">
+    <div class="container text-center">
+        <h2>Готовы начать проект?</h2>
+        <p class="lead mb-4">Оставьте заявку и получите бесплатную консультацию. </p>
+        <a href="{% url 'core:contacts' %}" class="btn btn-light btn-lg me-3">Оставить заявку</a>
+        <a href="tel:{{ site_settings.phone }}" class="btn btn-outline-light btn-lg">
+            <i class="fas fa-phone-alt me-2"></i>Позвонить
+        </a>
+    </div>
+</section>
+{% endblock %}

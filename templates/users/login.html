@@ -1,0 +1,46 @@
+<!--
+Шаблон авторизации пользователя.
+-->
+
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Вход{% endblock %}
+
+{% block content %}
+<section class="auth-section section-padding">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-5 col-md-7">
+                <div class="auth-card">
+                    <div class="auth-header text-center">
+                        <h2>Вход в аккаунт</h2>
+                        <p>Добро пожаловать в OnOff</p>
+                    </div>
+
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+                        {{ form|crispy }}
+
+                        <div class="d-flex justify-content-between mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="remember">
+                                <label class="form-check-label" for="remember">Запомнить меня</label>
+                            </div>
+                            <a href="{% url 'users:password_reset' %}" class="text-accent">Забыли пароль?</a>
+                        </div>
+
+                        <button type="submit" class="btn btn-accent w-100 btn-lg">
+                            <i class="fas fa-sign-in-alt me-2"></i>Войти
+                        </button>
+                    </form>
+
+                    <div class="auth-footer text-center mt-4">
+                        <p>Нет аккаунта? <a href="{% url 'users:register' %}">Зарегистрироваться</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

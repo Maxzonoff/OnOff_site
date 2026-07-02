@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}Отзывы клиентов{% endblock %}
+
+{% block content %}
+<section class="page-header bg-gradient">
+    <div class="container">
+        <h1>Отзывы наших клиентов</h1>
+        <p>Реальные истории реальных людей</p>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="row">
+            {% for review in reviews %}
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="review-card h-100">
+                    <div class="review-rating mb-3">
+                        {% for i in "x"|rjust:review.rating %}
+                        <i class="fas fa-star text-warning"></i>
+                        {% endfor %}
+                    </div>
+                    <p class="review-text">"{{ review.text }}"</p>
+                    <div class="review-author mt-4">
+                        {% if review.photo %}
+                        <img src="{{ review.photo.url }}" alt="{{ review.name }}" class="review-avatar">
+                        {% else %}
+                        <div class="review-avatar-placeholder">{{ review.name|first }}</div>
+                        {% endif %}
+                        <div>
+                            <h5>{{ review.name }}</h5>
+                            <span class="text-muted">{{ review.service_type }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p class="lead">Пока нет отзывов. Будьте первым!</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        {% if is_paginated %}
+        <nav class="mt-4">
+            <ul class="pagination justify-content-center">
+                {% if page_obj.has_previous %}
+                <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">←</a></li>
+                {% endif %}
+                <li class="page-item active"><span class="page-link">{{ page_obj.number }}</span></li>
+                {% if page_obj.has_next %}
+                <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">→</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

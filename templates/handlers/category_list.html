@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Хэндлеры{% endblock %}
+
+{% block content %}
+<section class="page-header bg-gradient">
+    <div class="container">
+        <h1>Хэндлеры</h1>
+        <p>Быстрая помощь по дому и офису</p>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="row">
+            {% for category in categories %}
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="handler-card h-100">
+                    <div class="handler-icon">
+                        <i class="fas fa-{{ category.icon }}"></i>
+                    </div>
+                    <h4>{{ category.name }}</h4>
+                    <p class="text-muted">{{ category.description|truncatewords:15 }}</p>
+                    <div class="handler-rate mb-2">
+                        <span class="h5 text-accent">от {{ category.hourly_rate_from }} ₽/час</span>
+                    </div>
+                    <p class="small text-muted">мин. заказ: {{ category.min_order_hours }} часа</p>
+                    <a href="{{ category.get_absolute_url }}" class="btn btn-outline-dark w-100 mt-3">
+                        Выбрать специалиста
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p>Категории хэндлеров скоро появятся</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

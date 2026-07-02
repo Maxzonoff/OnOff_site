@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}О компании{% endblock %}
+
+{% block content %}
+<section class="page-header bg-gradient">
+    <div class="container">
+        <h1>О компании OnOff</h1>
+        <p>Профессиональные строительные услуги с 2015 года</p>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4">
+                <h2 class="mb-4">Мы знаем всё о ремонте</h2>
+                <p class="lead">OnOff — команда профессионалов, которая делает ремонт простым и понятным.</p>
+                <p>Мы объединяем лучших мастеров Москвы и области: сантехников, электриков, отделочников и специалистов по натяжным потолкам. Каждый проект — под контролем опытного прораба.</p>
+                <ul class="list-unstyled mt-4">
+                    <li class="mb-2"><i class="fas fa-check-circle text-accent me-2"></i>Гарантия на все работы до 3 лет</li>
+                    <li class="mb-2"><i class="fas fa-check-circle text-accent me-2"></i>Фиксированная смета без скрытых платежей</li>
+                    <li class="mb-2"><i class="fas fa-check-circle text-accent me-2"></i>Выезд мастера в день обращения</li>
+                    <li class="mb-2"><i class="fas fa-check-circle text-accent me-2"></i>Работаем по договору с гарантией</li>
+                </ul>
+            </div>
+            <div class="col-lg-6">
+                <div class="about-image">
+                    <img src="{% static 'images/about-team.jpg' %}" alt="Команда OnOff" class="img-fluid rounded-3 shadow">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding bg-light">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-3 mb-4">
+                <div class="stat-box">
+                    <span class="display-4 fw-bold text-accent">2500+</span>
+                    <p class="mt-2">Выполненных проектов</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="stat-box">
+                    <span class="display-4 fw-bold text-accent">1800+</span>
+                    <p class="mt-2">Довольных клиентов</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="stat-box">
+                    <span class="display-4 fw-bold text-accent">50+</span>
+                    <p class="mt-2">Сертифицированных мастеров</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="stat-box">
+                    <span class="display-4 fw-bold text-accent">5</span>
+                    <p class="mt-2">Лет на рынке</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

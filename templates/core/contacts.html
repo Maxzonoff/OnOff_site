@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}Контакты{% endblock %}
+
+{% block content %}
+<section class="page-header bg-gradient">
+    <div class="container">
+        <h1>Контакты</h1>
+        <p>Свяжитесь с нами удобным способом</p>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <div class="contact-card h-100">
+                    <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+                    <h4>Телефон</h4>
+                    <p><a href="tel:{{ site_settings.phone }}">{{ site_settings.phone|default:"+7 (999) 123-45-67" }}</a></p>
+                    {% if site_settings.phone_second %}
+                    <p><a href="tel:{{ site_settings.phone_second }}">{{ site_settings.phone_second }}</a></p>
+                    {% endif %}
+                    <p class="text-muted small">Ежедневно с 8:00 до 20:00</p>
+                </div>
+            </div>
+            <div class="col-lg-4 mb-4">
+                <div class="contact-card h-100">
+                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                    <h4>Email</h4>
+                    <p><a href="mailto:{{ site_settings.email }}">{{ site_settings.email|default:"info@maxzonoff.ru" }}</a></p>
+                    <p class="text-muted small">Ответим в течение 2 часов</p>
+                </div>
+            </div>
+            <div class="col-lg-4 mb-4">
+                <div class="contact-card h-100">
+                    <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <h4>Адрес</h4>
+                    <p>{{ site_settings.address|default:"Москва, ул. Строителей, 25" }}</p>
+                    <p class="text-muted small">Выезд по всей Москве и области</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-5">
+            <div class="col-lg-8 mx-auto">
+                <div class="contact-form-card">
+                    <h3 class="text-center mb-4">Оставить заявку</h3>
+                    <form action="{% url 'core:callback' %}" method="post">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <input type="text" name="name" class="form-control" placeholder="Ваше имя" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <input type="tel" name="phone" class="form-control" placeholder="+7 (999) 123-45-67" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <select name="service_type" class="form-select">
+                                <option value="">Выберите тип услуги</option>
+                                <option value="santehnika">Сантехника</option>
+                                <option value="elektrika">Электрика</option>
+                                <option value="potolki">Потолки</option>
+                                <option value="poly">Полы</option>
+                                <option value="other">Другое</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <textarea name="comment" class="form-control" rows="4" placeholder="Опишите вашу задачу"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-accent w-100 btn-lg">
+                            <i class="fas fa-paper-plane me-2"></i>Отправить заявку
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
