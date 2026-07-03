@@ -1,5 +1,5 @@
 """
-Настройки проекта Maxzonoff.
+Настройки проекта OnOff.
 
 Конфигурация Django для сайта строительных услуг.
 Включает настройки базы данных, статики, медиа, почты и безопасности.
@@ -45,6 +45,7 @@ THIRD_PARTY_APPS = [
     'crispy_bootstrap5',
     'django_filters',
     'robots',
+    'django_ckeditor_5',
 ]
 
 # Локальные приложения проекта
@@ -54,6 +55,7 @@ LOCAL_APPS = [
     'apps.handlers',
     'apps.users',
     'apps.blog',
+    'apps.rigging',
 ]
 
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
@@ -175,7 +177,7 @@ EMAIL_PORT = int(os.getenv('EMAIL_PORT', 587))
 EMAIL_USE_TLS = os.getenv('EMAIL_USE_TLS', 'True') == 'True'
 EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER', '')
 EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', '')
-DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL', 'noreply@maxzonoff.ru')
+DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL', 'noreply@onoff.ru')
 
 # Настройки кастомного пользователя
 AUTH_USER_MODEL = 'users.User'

@@ -79,8 +79,7 @@ class Article(models.Model):
         verbose_name='URL-идентификатор'
     )
     excerpt = models.TextField(
-        verbose_name='Краткое описание',
-        help_text='Отображается в списке статей'
+        verbose_name='Краткое описание'
     )
     content = CKEditor5Field(
         verbose_name='Содержание',
@@ -88,6 +87,7 @@ class Article(models.Model):
     )
     image = models.ImageField(
         upload_to='blog/articles/',
+        blank=True,
         verbose_name='Изображение'
     )
     tags = models.CharField(

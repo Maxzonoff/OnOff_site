@@ -61,6 +61,7 @@ class HandlerCategory(models.Model):
     )
     image = models.ImageField(
         upload_to='handlers/categories/',
+        blank=True,
         verbose_name='Изображение'
     )
     is_active = models.BooleanField(
@@ -117,6 +118,7 @@ class HandlerProfile(models.Model):
     )
     photo = models.ImageField(
         upload_to='handlers/photos/',
+        blank=True,
         verbose_name='Фото'
     )
     phone = models.CharField(
