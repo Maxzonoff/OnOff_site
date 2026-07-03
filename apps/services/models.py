@@ -47,10 +47,12 @@ class ServiceCategory(models.Model):
         verbose_name='Краткое описание'
     )
     full_description = CKEditor5Field(
-        verbose_name='Полное описание'
+        verbose_name='Полное описание',
+        blank=True
     )
     image = models.ImageField(
         upload_to='services/categories/',
+        blank=True,
         verbose_name='Изображение категории'
     )
     meta_title = models.CharField(
@@ -113,7 +115,8 @@ class Service(models.Model):
         verbose_name='Краткое описание'
     )
     full_description = CKEditor5Field(
-        verbose_name='Полное описание'
+        verbose_name='Полное описание',
+        blank=True
     )
     price_from = models.DecimalField(
         max_digits=10,
@@ -145,6 +148,7 @@ class Service(models.Model):
     )
     main_image = models.ImageField(
         upload_to='services/main/',
+        blank=True,
         verbose_name='Главное изображение'
     )
     is_active = models.BooleanField(

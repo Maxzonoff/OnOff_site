@@ -64,7 +64,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
         <div class="container">
             <a class="navbar-brand" href="{% url 'core:home' %}">
-                <span class="brand-text">MAX<span class="brand-accent">ZONOFF</span></span>
+                <span class="brand-text">ON<span class="brand-accent">OFF</span></span>
             </a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -85,6 +85,17 @@
                             <li><a class="dropdown-item" href="{% url 'services:service_by_category' 'elektrika' %}">Электрика</a></li>
                             <li><a class="dropdown-item" href="{% url 'services:service_by_category' 'potolki' %}">Потолки</a></li>
                             <li><a class="dropdown-item" href="{% url 'services:service_by_category' 'poly' %}">Полы</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Такелаж</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{% url 'rigging:category_list' %}">Все услуги</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="{% url 'rigging:service_by_category' 'pereezd' %}">Переезды</a></li>
+                            <li><a class="dropdown-item" href="{% url 'rigging:service_by_category' 'pod-em' %}">Подъем</a></li>
+                            <li><a class="dropdown-item" href="{% url 'rigging:service_by_category' 'montazh' %}">Монтаж</a></li>
+                            <li><a class="dropdown-item" href="{% url 'rigging:service_by_category' 'kranovye-raboty' %}">Крановые работы</a></li>
                         </ul>
                     </li>
                     <li class="nav-item dropdown">
@@ -150,38 +161,34 @@
         {% block content %}{% endblock %}
     </main>
 
-    <!-- Футер -->
+    <!-- Упрощённый футер -->
     <footer class="footer">
         <div class="container">
-            <div class="row">
-                <div class="col-lg-4 mb-4">
-                    <h4 class="footer-brand">MAX<span class="text-accent">ZONOFF</span></h4>
-                    <p class="footer-text">Профессиональные строительные услуги и грамотные специалисты для вашего дома и бизнеса.</p>
+            <div class="row align-items-center">
+                <div class="col-lg-4 mb-3 mb-lg-0">
+                    <h4 class="footer-brand">ON<span class="text-accent">OFF</span></h4>
+                    <p class="footer-text">{{ site_settings.footer_text|default:'Профессиональные строительные услуги и грамотные специалисты для вашего дома и бизнеса.' }}</p>
                     <div class="footer-social">
-                        {% if site_settings.vk %}<<a href="{{ site_settings.vk }}" target="_blank"><i class="fab fa-vk"></i></a>{% endif %}
-                        {% if site_settings.telegram %}<<a href="{{ site_settings.telegram }}" target="_blank"><i class="fab fa-telegram"></i></a>{% endif %}
-                        {% if site_settings.whatsapp %}<<a href="{{ site_settings.whatsapp }}" target="_blank"><i class="fab fa-whatsapp"></i></a>{% endif %}
+                        {% if site_settings.vk %}<a href="{{ site_settings.vk }}" target="_blank"><i class="fab fa-vk"></i></a>{% endif %}
+                        {% if site_settings.telegram %}<a href="{{ site_settings.telegram }}" target="_blank"><i class="fab fa-telegram"></i></a>{% endif %}
+                        {% if site_settings.whatsapp %}<a href="{{ site_settings.whatsapp }}" target="_blank"><i class="fab fa-whatsapp"></i></a>{% endif %}
                     </div>
                 </div>
-                <div class="col-lg-2 col-md-6 mb-4">
-                    <h5>Услуги</h5>
+                <div class="col-lg-4 mb-3 mb-lg-0">
+                    <h5>Быстрые ссылки</h5>
                     <ul class="footer-links">
-                        <li><a href="{% url 'services:service_by_category' 'santehnika' %}">Сантехника</a></li>
-                        <li><a href="{% url 'services:service_by_category' 'elektrika' %}">Электрика</a></li>
-                        <li><a href="{% url 'services:service_by_category' 'potolki' %}">Потолки</a></li>
-                        <li><a href="{% url 'services:service_by_category' 'poly' %}">Полы</a></li>
+                        {% for link in footer_links %}
+                        <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                        {% empty %}
+                        <li><a href="{% url 'services:category_list' %}">Услуги</a></li>
+                        <li><a href="{% url 'rigging:category_list' %}">Такелаж</a></li>
+                        <li><a href="{% url 'handlers:category_list' %}">Хэндлеры</a></li>
+                        <li><a href="{% url 'core:contacts' %}">Контакты</a></li>
+                        {% endfor %}
                     </ul>
                 </div>
-                <div class="col-lg-2 col-md-6 mb-4">
-                    <h5>Хэндлеры</h5>
-                    <ul class="footer-links">
-                        <li><a href="{% url 'handlers:handler_by_category' 'muzh-na-chas' %}">Муж на час</a></li>
-                        <li><a href="{% url 'handlers:handler_by_category' 'gruzchiki' %}">Грузчики</a></li>
-                        <li><a href="{% url 'handlers:handler_by_category' 'pomoshchniki' %}">Помощники</a></li>
-                    </ul>
-                </div>
-                <div class="col-lg-4 mb-4">
-                    <h5>Контакты</h5>
+                <div class="col-lg-4">
+                    <h5>Свяжитесь с нами</h5>
                     <ul class="footer-contacts">
                         {% if site_settings.phone %}
                         <li><i class="fas fa-phone-alt"></i> <a href="tel:{{ site_settings.phone }}">{{ site_settings.phone }}</a></li>
@@ -192,18 +199,18 @@
                         {% if site_settings.address %}
                         <li><i class="fas fa-map-marker-alt"></i> {{ site_settings.address }}</li>
                         {% endif %}
-                        {% if site_settings.working_hours %}
-                        <li><i class="fas fa-clock"></i> {{ site_settings.working_hours }}</li>
-                        {% endif %}
                     </ul>
+                    <a href="{% url 'core:contacts' %}" class="btn btn-accent btn-sm mt-2">
+                        <i class="fas fa-paper-plane me-2"></i>Оставить заявку
+                    </a>
                 </div>
             </div>
             <hr class="footer-divider">
             <div class="row align-items-center">
-                <div class="col-md-6">
-                    <p class="copyright">&copy; {% now "Y" %} OnOff. Все права защищены.</p>
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="copyright">&copy; {% now "Y" %} {{ site_settings.footer_copyright|default:'OnOff. Все права защищены.' }}</p>
                 </div>
-                <div class="col-md-6 text-md-end">
+                <div class="col-md-6 text-center text-md-end">
                     <a href="{% url 'core:privacy' %}" class="footer-link">Политика конфиденциальности</a>
                 </div>
             </div>

@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ service.name }}{% endblock %}
+{% block meta_description %}{{ service.short_description }}{% endblock %}
+
+{% block content %}
+<section class="page-header bg-gradient">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'core:home' %}">Главная</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'rigging:category_list' %}">Такелажные работы</a></li>
+                <li class="breadcrumb-item"><a href="{{ service.category.get_absolute_url }}">{{ service.category.name }}</a></li>
+                <li class="breadcrumb-item active">{{ service.name }}</li>
+            </ol>
+        </nav>
+        <h1>{{ service.name }}</h1>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                {% if service.main_image %}
+                <img src="{{ service.main_image.url }}" alt="{{ service.name }}" class="img-fluid rounded-3 mb-4">
+                {% endif %}
+
+                <div class="service-description">
+                    {{ service.full_description|safe|default:service.short_description }}
+                </div>
+
+                {% if service.prices.exists %}
+                <h3 class="mt-5 mb-4">Стоимость</h3>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Наименование работы</th>
+                                <th>Ед. изм.</th>
+                                <th>Цена</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for price in service.prices.all %}
+                            <tr>
+                                <td>{{ price.work_name }}</td>
+                                <td>{{ price.unit }}</td>
+                                <td>{{ price.price }} ₽</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="col-lg-4">
+                <div class="service-sidebar sticky-top" style="top: 100px;">
+                    <div class="card shadow">
+                        <div class="card-body">
+                            <h4 class="card-title">{{ service.get_price_display }}</h4>
+                            <ul class="list-unstyled mb-4">
+                                {% if service.duration %}
+                                <li class="mb-2"><i class="fas fa-clock text-accent me-2"></i>Срок: {{ service.duration }}</li>
+                                {% endif %}
+                                <li class="mb-2"><i class="fas fa-shield-alt text-accent me-2"></i>Гарантия: {{ service.warranty }}</li>
+                            </ul>
+                            <a href="{% url 'core:contacts' %}" class="btn btn-accent w-100 btn-lg">
+                                <i class="fas fa-phone-alt me-2"></i>Заказать услугу
+                            </a>
+                        </div>
+                    </div>
+
+                    {% if related_services %}
+                    <div class="card shadow mt-4">
+                        <div class="card-body">
+                            <h5>Похожие услуги</h5>
+                            {% for s in related_services %}
+                            <div class="d-flex align-items-center mb-3">
+                                {% if s.main_image %}
+                                <img src="{{ s.main_image.url }}" alt="" class="rounded" width="60" height="60" style="object-fit: cover;">
+                                {% endif %}
+                                <div class="ms-3">
+                                    <a href="{{ s.get_absolute_url }}" class="text-decoration-none">{{ s.name }}</a>
+                                    <div class="small text-accent">{{ s.get_price_display }}</div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

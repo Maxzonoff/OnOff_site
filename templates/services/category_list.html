@@ -28,6 +28,8 @@
                     <div class="service-image">
                         {% if category.image %}
                         <img src="{{ category.image.url }}" alt="{{ category.name }}">
+                        {% else %}
+                        <i class="fas fa-{{ category.icon }} service-img-icon"></i>
                         {% endif %}
                     </div>
                     <div class="service-content">

@@ -1,7 +1,7 @@
 """
 Модели приложения Core.
 
-Содержит модели для настроек сайта, отзывов клиентов и партнеров.
+Содержит модели для настроек сайта, отзывов клиентов, партнеров и блоков футера.
 """
 
 from django.db import models
@@ -9,7 +9,7 @@ from django.db import models
 
 class SiteSettings(models.Model):
     """
-    Настройки сайта Maxzonoff.
+    Настройки сайта OnOff.
 
     Хранит контактную информацию, SEO-данные и настройки отображения.
     Только одна запись должна существовать (Singleton).
@@ -17,7 +17,7 @@ class SiteSettings(models.Model):
 
     site_name = models.CharField(
         max_length=100,
-        default='Maxzonoff',
+        default='OnOff',
         verbose_name='Название сайта'
     )
     slogan = models.CharField(
@@ -57,10 +57,12 @@ class SiteSettings(models.Model):
     )
     logo = models.ImageField(
         upload_to='core/logo/',
+        blank=True,
         verbose_name='Логотип'
     )
     favicon = models.ImageField(
         upload_to='core/favicon/',
+        blank=True,
         verbose_name='Favicon'
     )
 
@@ -85,6 +87,19 @@ class SiteSettings(models.Model):
     team_members = models.PositiveIntegerField(
         default=0,
         verbose_name='Специалистов в команде'
+    )
+
+    # Текст футера
+    footer_text = models.TextField(
+        blank=True,
+        default='Профессиональные строительные услуги и грамотные специалисты для вашего дома и бизнеса.',
+        verbose_name='Текст в футере'
+    )
+    footer_copyright = models.CharField(
+        max_length=200,
+        blank=True,
+        default='OnOff. Все права защищены.',
+        verbose_name='Текст копирайта'
     )
 
     class Meta:
@@ -171,6 +186,7 @@ class Partner(models.Model):
     )
     logo = models.ImageField(
         upload_to='core/partners/',
+        blank=True,
         verbose_name='Логотип'
     )
     website = models.URLField(
@@ -302,3 +318,52 @@ class CallbackRequest(models.Model):
     def __str__(self):
         """Возвращает имя и телефон клиента."""
         return f'Заявка от {self.name} ({self.phone})'
+
+
+class FooterLink(models.Model):
+    """
+    Ссылка в футере.
+
+    Управляется из админки, отображается в футере сайта.
+    """
+
+    LINK_TYPE_CHOICES = [
+        ('service', 'Услуга'),
+        ('rigging', 'Такелаж'),
+        ('handler', 'Хэндлер'),
+        ('page', 'Страница'),
+        ('external', 'Внешняя ссылка'),
+    ]
+
+    title = models.CharField(
+        max_length=100,
+        verbose_name='Название ссылки'
+    )
+    url = models.CharField(
+        max_length=500,
+        verbose_name='URL',
+        help_text='URL или имя URL-шаблона Django (например: core:contacts)'
+    )
+    link_type = models.CharField(
+        max_length=20,
+        choices=LINK_TYPE_CHOICES,
+        default='page',
+        verbose_name='Тип ссылки'
+    )
+    order = models.PositiveSmallIntegerField(
+        default=0,
+        verbose_name='Порядок'
+    )
+    is_active = models.BooleanField(
+        default=True,
+        verbose_name='Активна'
+    )
+
+    class Meta:
+        verbose_name = 'Ссылка в футере'
+        verbose_name_plural = 'Ссылки в футере'
+        ordering = ['order']
+
+    def __str__(self):
+        """Возвращает название ссылки."""
+        return self.title

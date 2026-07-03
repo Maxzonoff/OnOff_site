@@ -3,70 +3,79 @@
 """
 
 from django.contrib import admin
-from .models import SiteSettings, Review, Partner, Advantage, CallbackRequest
+from .models import SiteSettings, Review, Partner, Advantage, CallbackRequest, FooterLink
 
 
 @admin.register(SiteSettings)
 class SiteSettingsAdmin(admin.ModelAdmin):
-    """Админка для настроек сайта (Singleton)."""
+    """Админка настроек сайта."""
 
-    def has_add_permission(self, request):
-        """Запрещает создание более одной записи."""
-        return not SiteSettings.objects.exists()
-
-    def has_delete_permission(self, request, obj=None):
-        """Запрещает удаление единственной записи."""
-        return False
+    fieldsets = [
+        ('Основное', {
+            'fields': ['site_name', 'slogan', 'logo', 'favicon']
+        }),
+        ('Контакты', {
+            'fields': ['phone', 'phone_second', 'email', 'address', 'working_hours']
+        }),
+        ('SEO', {
+            'fields': ['meta_description', 'meta_keywords']
+        }),
+        ('Социальные сети', {
+            'fields': ['vk', 'telegram', 'whatsapp']
+        }),
+        ('Счетчики', {
+            'fields': ['completed_projects', 'happy_clients', 'years_experience', 'team_members']
+        }),
+        ('Футер', {
+            'fields': ['footer_text', 'footer_copyright']
+        }),
+    ]
 
 
 @admin.register(Review)
 class ReviewAdmin(admin.ModelAdmin):
-    """Админка для отзывов клиентов."""
+    """Админка отзывов."""
 
     list_display = ['name', 'rating', 'service_type', 'is_published', 'created_at']
-    list_filter = ['rating', 'is_published', 'created_at']
-    search_fields = ['name', 'text', 'service_type']
     list_editable = ['is_published']
+    list_filter = ['is_published', 'rating', 'created_at']
+    search_fields = ['name', 'text', 'service_type']
 
 
 @admin.register(Partner)
 class PartnerAdmin(admin.ModelAdmin):
-    """Админка для партнеров."""
+    """Админка партнеров."""
 
     list_display = ['name', 'website', 'is_active', 'order']
     list_editable = ['is_active', 'order']
-    search_fields = ['name']
+    list_filter = ['is_active']
 
 
 @admin.register(Advantage)
 class AdvantageAdmin(admin.ModelAdmin):
-    """Админка для преимуществ."""
+    """Админка преимуществ."""
 
     list_display = ['title', 'icon', 'order', 'is_active']
     list_editable = ['order', 'is_active']
+    list_filter = ['is_active']
 
 
 @admin.register(CallbackRequest)
 class CallbackRequestAdmin(admin.ModelAdmin):
-    """
-    Админка для заявок на обратный звонок.
+    """Админка заявок на звонок."""
 
-    Позволяет менеджерам отслеживать и обрабатывать заявки.
-    """
-
-    list_display = [
-        'name', 'phone', 'service_type', 'status', 'created_at'
-    ]
-    list_filter = ['status', 'created_at']
+    list_display = ['name', 'phone', 'service_type', 'status', 'created_at']
     list_editable = ['status']
+    list_filter = ['status', 'created_at']
     search_fields = ['name', 'phone']
-    date_hierarchy = 'created_at'
+    readonly_fields = ['created_at']
 
-    fieldsets = (
-        ('Клиент', {
-            'fields': ('name', 'phone', 'service_type')
-        }),
-        ('Детали', {
-            'fields': ('comment', 'status', 'manager_comment')
-        }),
-    )
+
+@admin.register(FooterLink)
+class FooterLinkAdmin(admin.ModelAdmin):
+    """Админка ссылок в футере."""
+
+    list_display = ['title', 'link_type', 'url', 'order', 'is_active']
+    list_editable = ['order', 'is_active']
+    list_filter = ['link_type', 'is_active']
+    search_fields = ['title', 'url']

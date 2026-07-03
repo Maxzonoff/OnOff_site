@@ -1,7 +1,7 @@
 /**
- * Основные скрипты Maxzonoff.
+ * Основные скрипты OnOff.
  *
- * Навигация, анимации, калькулятор, AJAX запросы.
+ * Навигация, анимации, AJAX запросы.
  */
 
 document.addEventListener('DOMContentLoaded', function() {
@@ -71,57 +71,6 @@ document.addEventListener('DOMContentLoaded', function() {
         observer.observe(el);
     });
 
-    // === Калькулятор стоимости ===
-    const calculatorForms = document.querySelectorAll('.calculator-form');
-
-    calculatorForms.forEach(form => {
-        form.addEventListener('submit', async function(e) {
-            e.preventDefault();
-
-            const formData = new FormData(form);
-            const data = {
-                calculation_type_id: formData.get('calculation_type_id'),
-                works: []
-            };
-
-            // Собираем данные о работах
-            form.querySelectorAll('.work-item').forEach(item => {
-                const workId = item.dataset.workId;
-                const quantity = item.querySelector('.work-quantity').value;
-                const materialId = item.querySelector('.material-select')?.value;
-
-                if (quantity > 0) {
-                    data.works.push({
-                        work_id: workId,
-                        quantity: quantity,
-                        material_id: materialId
-                    });
-                }
-            });
-
-            try {
-                const response = await fetch('/calculator/api/calculate/', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-CSRFToken': getCookie('csrftoken')
-                    },
-                    body: JSON.stringify(data)
-                });
-
-                const result = await response.json();
-
-                if (result.success) {
-                    showCalculationResult(result);
-                } else {
-                    showError('Ошибка расчета: ' + result.error);
-                }
-            } catch (error) {
-                showError('Ошибка соединения');
-            }
-        });
-    });
-
     // === Вспомогательные функции ===
 
     /**
@@ -142,28 +91,6 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         }
         return cookieValue;
-    }
-
-    /**
-     * Показывает результат расчета.
-     * @param {Object} result - Данные результата
-     */
-    function showCalculationResult(result) {
-        const modal = document.getElementById('calculationModal');
-        const totalPrice = modal.querySelector('.total-price');
-        const detailsList = modal.querySelector('.calculation-details');
-
-        totalPrice.textContent = result.total_price.toLocaleString('ru-RU') + ' ₽';
-
-        detailsList.innerHTML = result.details.map(item => `
-            <div class="calculation-item">
-                <span>${item.work_name} (${item.quantity} ${item.unit})</span>
-                <span>${item.total.toLocaleString('ru-RU')} ₽</span>
-            </div>
-        `).join('');
-
-        const bsModal = new bootstrap.Modal(modal);
-        bsModal.show();
     }
 
     /**
@@ -217,24 +144,6 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     lazyImages.forEach(img => imageObserver.observe(img));
-
-    // === Табы в калькуляторе ===
-    const calcTabs = document.querySelectorAll('.calc-tab');
-
-    calcTabs.forEach(tab => {
-        tab.addEventListener('click', function() {
-            const target = this.dataset.target;
-
-            calcTabs.forEach(t => t.classList.remove('active'));
-            this.classList.add('active');
-
-            document.querySelectorAll('.calc-content').forEach(content => {
-                content.classList.remove('active');
-            });
-
-            document.getElementById(target).classList.add('active');
-        });
-    });
 
     // === Виджет обратного звонка ===
     (function() {

@@ -1,20 +1,22 @@
 """
 Вьюшки приложения Core.
 
-Главная страница и вспомогательные страницы сайта Maxzonoff.
+Главная страница и вспомогательные страницы сайта OnOff.
 """
 
 from django.shortcuts import render, redirect
 from django.contrib import messages
 from django.views.decorators.http import require_POST
 from django.views.generic import TemplateView, ListView
-from .models import SiteSettings, Review, Partner, Advantage, CallbackRequest
+from .models import SiteSettings, Review, Advantage, CallbackRequest
 from apps.services.models import ServiceCategory
 from apps.handlers.models import HandlerCategory
+from apps.rigging.models import RiggingCategory
+
 
 class HomeView(TemplateView):
     """
-    Главная страница сайта Maxzonoff.
+    Главная страница сайта OnOff.
 
     Отображает основную информацию, услуги, отзывы и преимущества.
     """
@@ -36,8 +38,8 @@ class HomeView(TemplateView):
             is_active=True
         ).prefetch_related('services')[:6]
 
-        # Категории хэндлеров
-        context['handler_categories'] = HandlerCategory.objects.filter(
+        # Категории такелажных работ
+        context['rigging_categories'] = RiggingCategory.objects.filter(
             is_active=True
         )[:4]
 
@@ -46,15 +48,10 @@ class HomeView(TemplateView):
             is_published=True
         )[:6]
 
-        # Партнеры
-        context['partners'] = Partner.objects.filter(
-            is_active=True
-        )
-
-        # Преимущества
+        # Преимущества (для секции, если нужно)
         context['advantages'] = Advantage.objects.filter(
             is_active=True
-        )
+        )[:3]
 
         return context
 
@@ -100,9 +97,6 @@ class ReviewsListView(ListView):
         return Review.objects.filter(is_published=True)
 
 
-
-
-
 @require_POST
 def callback_request(request):
     """
@@ -120,12 +114,14 @@ def callback_request(request):
     name = request.POST.get('name', '').strip()
     phone = request.POST.get('phone', '').strip()
     service_type = request.POST.get('service_type', '').strip()
+    comment = request.POST.get('comment', '').strip()
 
     if name and phone:
         CallbackRequest.objects.create(
             name=name,
             phone=phone,
-            service_type=service_type
+            service_type=service_type,
+            comment=comment
         )
         messages.success(
             request,

@@ -24,6 +24,9 @@
                     <li class="mb-2"><i class="fas fa-check-circle text-accent me-2"></i>Выезд мастера в день обращения</li>
                     <li class="mb-2"><i class="fas fa-check-circle text-accent me-2"></i>Работаем по договору с гарантией</li>
                 </ul>
+                <a href="{% url 'core:contacts' %}" class="btn btn-accent btn-lg mt-3">
+                    <i class="fas fa-calculator me-2"></i>Рассчитать стоимость
+                </a>
             </div>
             <div class="col-lg-6">
                 <div class="about-image">
@@ -39,25 +42,25 @@
         <div class="row text-center">
             <div class="col-md-3 mb-4">
                 <div class="stat-box">
-                    <span class="display-4 fw-bold text-accent">2500+</span>
+                    <span class="display-4 fw-bold text-accent">{{ site_settings.completed_projects|default:"2500" }}+</span>
                     <p class="mt-2">Выполненных проектов</p>
                 </div>
             </div>
             <div class="col-md-3 mb-4">
                 <div class="stat-box">
-                    <span class="display-4 fw-bold text-accent">1800+</span>
+                    <span class="display-4 fw-bold text-accent">{{ site_settings.happy_clients|default:"1800" }}+</span>
                     <p class="mt-2">Довольных клиентов</p>
                 </div>
             </div>
             <div class="col-md-3 mb-4">
                 <div class="stat-box">
-                    <span class="display-4 fw-bold text-accent">50+</span>
+                    <span class="display-4 fw-bold text-accent">{{ site_settings.team_members|default:"50" }}+</span>
                     <p class="mt-2">Сертифицированных мастеров</p>
                 </div>
             </div>
             <div class="col-md-3 mb-4">
                 <div class="stat-box">
-                    <span class="display-4 fw-bold text-accent">5</span>
+                    <span class="display-4 fw-bold text-accent">{{ site_settings.years_experience|default:"9" }}</span>
                     <p class="mt-2">Лет на рынке</p>
                 </div>
             </div>
